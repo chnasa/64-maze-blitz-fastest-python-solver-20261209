@@ -1,8 +1,9 @@
 """64-Maze Blitz: fastest exact shortest-path solver for batches of mazes.
 
-Reads a batch from /input/<id>.in and writes one answer per maze to
-/output/<id>.out (grading mode). If there is no .in file in /input, reads
-from stdin and writes to stdout instead (sample-check mode).
+Reads every batch file in /input (<id>.in) and writes one answer per maze
+to the matching /output/<id>.out (grading mode). If there is no .in file
+in /input, reads from stdin and writes to stdout instead (sample-check
+mode).
 
 Method: bidirectional breadth-first search over a flat grid padded with
 walls. The grid is stored as one byte per cell; walls are pre-marked in
@@ -146,12 +147,12 @@ def main():
         names = []
     in_files = sorted(n for n in names if n.endswith('.in'))
     if in_files:
-        name = in_files[0]
-        with open('/input/' + name, 'rb') as fh:
-            data = fh.read()
         os.makedirs('/output', exist_ok=True)
-        with open('/output/' + name[:-3] + '.out', 'wb') as fh:
-            fh.write(solve(data))
+        for name in in_files:
+            with open('/input/' + name, 'rb') as fh:
+                data = fh.read()
+            with open('/output/' + name[:-3] + '.out', 'wb') as fh:
+                fh.write(solve(data))
     else:
         sys.stdout.buffer.write(solve(sys.stdin.buffer.read()))
 
